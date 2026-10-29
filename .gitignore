@@ -1,0 +1,16 @@
+# colcon output
+build/
+install/
+log/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Python cache etc.
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
