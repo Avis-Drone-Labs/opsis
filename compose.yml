@@ -15,7 +15,7 @@ services:
     tty: true
     working_dir: /home/$USER/ros2_ws
     user: ${USER:-ros2user}
-    runtime: nvidia
+    command: /bin/bash
 
     environment:
       - ROS_DOMAIN_ID=42
@@ -35,17 +35,23 @@ services:
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
-      
-    # Pass NVIDIA GPU into container
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
 
-    command: /bin/bash
+    # TODO comment/un-comment code for your specific GPU
+    #
+    # --- AMD OR INTEL INTEGRATED GRAPHICS ---
+    devices:
+      - /dev/dri:/dev/dri
+    #
+    # --- NVIDIA ---
+    #runtime: nvidia
+    # deploy:
+    #  resources:
+    #    reservations:
+    #      devices:
+    #        - driver: amd # nvidia
+    #          count: all
+    #          capabilities: [gpu]
+    #
 
 volumes:
   workspace:

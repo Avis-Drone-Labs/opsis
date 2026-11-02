@@ -15,10 +15,6 @@
 	path = src/ardupilot_dev_stack/micro-ROS-Agent
 	url = https://github.com/micro-ROS/micro-ROS-Agent.git
 	branch = jazzy
-[submodule "src/ardupilot_dev_stack/ros_gz"]
-	path = src/ardupilot_dev_stack/ros_gz
-	url = https://github.com/gazebosim/ros_gz.git
-	branch = jazzy
 [submodule "src/ardupilot_dev_stack/sdformat_urdf"]
 	path = src/ardupilot_dev_stack/sdformat_urdf
 	url = https://github.com/ros/sdformat_urdf.git

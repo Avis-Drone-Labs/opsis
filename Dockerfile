@@ -34,7 +34,8 @@ RUN apt-get update && apt-get install -y \
     openjdk-17-jdk openjdk-17-jre \
     libfastcdr-dev \
     python3-pexpect \
-    wget
+    wget \
+    ros-dev-tools
 
 RUN echo "source /opt/ros/jazzy/setup.bash" >> /home/$USERNAME/.bashrc
 ENV SHELL /bin/bash
