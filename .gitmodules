@@ -1,0 +1,28 @@
+[submodule "src/ardupilot_dev_stack/ardupilot"]
+	path = src/ardupilot_dev_stack/ardupilot
+	url = https://github.com/ArduPilot/ardupilot.git
+[submodule "src/ardupilot_dev_stack/ardupilot_gazebo"]
+	path = src/ardupilot_dev_stack/ardupilot_gazebo
+	url = https://github.com/ArduPilot/ardupilot_gazebo.git
+	branch = ros2
+[submodule "src/ardupilot_dev_stack/ardupilot_gz"]
+	path = src/ardupilot_dev_stack/ardupilot_gz
+	url = https://github.com/ArduPilot/ardupilot_gz.git
+[submodule "src/ardupilot_dev_stack/SITL_Models"]
+	path = src/ardupilot_dev_stack/SITL_Models
+	url = https://github.com/ArduPilot/SITL_Models.git
+[submodule "src/ardupilot_dev_stack/micro-ROS-Agent"]
+	path = src/ardupilot_dev_stack/micro-ROS-Agent
+	url = https://github.com/micro-ROS/micro-ROS-Agent.git
+	branch = jazzy
+[submodule "src/ardupilot_dev_stack/ros_gz"]
+	path = src/ardupilot_dev_stack/ros_gz
+	url = https://github.com/gazebosim/ros_gz.git
+	branch = jazzy
+[submodule "src/ardupilot_dev_stack/sdformat_urdf"]
+	path = src/ardupilot_dev_stack/sdformat_urdf
+	url = https://github.com/ros/sdformat_urdf.git
+	branch = jazzy
+[submodule "src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen"]
+	path = src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen
+	url = https://github.com/ardupilot/Micro-XRCE-DDS-Gen.git
