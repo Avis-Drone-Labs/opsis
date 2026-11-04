@@ -44,14 +44,13 @@ services:
     #
     # --- NVIDIA ---
     #runtime: nvidia
-    # deploy:
+    #deploy:
     #  resources:
     #    reservations:
     #      devices:
-    #        - driver: amd # nvidia
+    #        - driver: nvidia
     #          count: all
     #          capabilities: [gpu]
-    #
 
 volumes:
   workspace:

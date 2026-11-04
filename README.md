@@ -7,7 +7,7 @@ This project...
 > [!WARNING]
 > For Nvidia GPUs, the `compose.yml` be must edited, uncommenting the "NVIDIA" section and commenting out the "AMD OR INTEL" section
 
-Docker is used for development, using the official ROS2 Docker container as a base. To install docker within WSL/Ubuntu run the helper script:
+Docker is used for development, using the official ROS2 Docker container as a base. To install docker within WSL/Ubuntu (and Nvidia drivers, if required) run the helper script:
 
 ```bash
 ./scripts/install-docker.sh
@@ -22,7 +22,7 @@ docker compose build
 To start the container (in the background) and connect a terminal to it, run the following:
 
 ```bash
-docker compose exec up -d # starts the container
+docker compose up -d # starts the container
 docker compose exec ros2 /bin/bash # launches a terminal inside it
 ```
 

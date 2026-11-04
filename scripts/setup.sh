@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/bin/bash
 source /opt/ros/jazzy/setup.bash
 git submodule init
 git submodule update --init --recursive
