@@ -6,6 +6,7 @@ services:
         USERNAME: ${USER:-ros2user}
         USER_UID: ${UID:-1000}
         USER_GID: ${GID:-1000}
+        USER: ${USER:-ros2user}
     image: ros2-jazzy-dev:latest
     container_name: ros2-workspace
     network_mode: host
@@ -18,7 +19,6 @@ services:
     command: /bin/bash
 
     environment:
-      - ROS_DOMAIN_ID=42
       - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
       - DISPLAY=$DISPLAY
       - XDG_RUNTIME_DIR=/tmp    
@@ -39,18 +39,18 @@ services:
     # TODO comment/un-comment code for your specific GPU
     #
     # --- AMD OR INTEL INTEGRATED GRAPHICS ---
-    devices:
-      - /dev/dri:/dev/dri
+    #devices:
+    #  - /dev/dri:/dev/dri
     #
     # --- NVIDIA ---
-    #runtime: nvidia
-    #deploy:
-    #  resources:
-    #    reservations:
-    #      devices:
-    #        - driver: nvidia
-    #          count: all
-    #          capabilities: [gpu]
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
 
 volumes:
   workspace:

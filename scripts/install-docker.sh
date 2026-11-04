@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Installs docker on Ubuntu, and optionally the Nvidia Docker drivers
 # Guide: https://computingforgeeks.com/install-docker-compose-ubuntu-debian/
 
