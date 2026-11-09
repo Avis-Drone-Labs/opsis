@@ -58,7 +58,7 @@ RUN echo \
     "\nexport GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:~/ros2_ws/install/ardupilot_gazebo/share:~/ros2_ws/install/ardupilot_gz_description/share" \
     "\nexport SDF_PATH=$GZ_SIM_RESOURCE_PATH" \
     "\nexport PATH=\$PATH:/home/$USERNAME/ros2_ws/src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen/scripts" \
-    "\nexport PS1='\e[0;32m\u@opsis-docker: \e[0;34m\w\e[m\$ '" \
+    "\nexport PS1='\e[0;31m\u@opsis-docker: \e[0;34m\w\e[m\$ '" \
     "\nexport USER=${USERNAME}" >> /home/$USERNAME/.bashrc
 
 # install ros package dependencies
