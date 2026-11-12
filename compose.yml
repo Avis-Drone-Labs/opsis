@@ -1,9 +1,5 @@
 services:
   ros2:
-    #build:
-    #  context: .
-    #image: ghcr.io/avis-drone-labs/opsis:latest
-    
     image: ghcr.io/avis-drone-labs/opsis:latest
     container_name: ros2-workspace
     network_mode: host
@@ -21,8 +17,7 @@ services:
       - XDG_RUNTIME_DIR=/tmp
 
     volumes:
-      # Workspace with persistent build cache, and source code
-      - workspace:/home/ros2user
+      # our git repository, build cache, etc.
       - ./:/home/ros2user/ros2_ws/
 
       # X11 for GUI applications, and allow wayland
@@ -47,6 +42,3 @@ services:
 #            - driver: nvidia
 #              count: all
 #              capabilities: [gpu]
-
-volumes:
-  workspace:
