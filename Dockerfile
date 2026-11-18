@@ -15,14 +15,13 @@ RUN groupadd --gid $USER_GID $USERNAME \
 RUN mkdir -p /home/$USERNAME/ros2_ws && chown -R $USER_UID:$USER_GID /home/$USERNAME/ros2_ws
 
 # Add sudo support
-RUN apt-get -y update \
-    && apt-get install -y sudo \
+RUN apt update && apt install -y sudo \
     && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
     && chmod 0440 /etc/sudoers.d/$USERNAME \
     && apt-get upgrade -y
 
 # Install dependencies
-RUN apt-get install -y \
+RUN apt install -y \
     ros-jazzy-ament-cmake \
     ccls \
     python3-colcon-common-extensions \
@@ -55,9 +54,9 @@ RUN echo \
     "\nsource ./install/setup.bash" \
     "\nexport JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" \
     "\nexport GZ_VERSION=harmonic" \
-    "\nexport GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:~/ros2_ws/install/ardupilot_gazebo/share:~/ros2_ws/install/ardupilot_gz_description/share" \
-    "\nexport SDF_PATH=$GZ_SIM_RESOURCE_PATH" \
-    "\nexport PATH=\$PATH:/home/$USERNAME/ros2_ws/src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen/scripts" \
+    "\nexport GZ_SIM_RESOURCE_PATH=/home/$USERNAME/ros2_ws/install/opsis_gazebo/share:/home/$USERNAME/ros2_ws/install/ardupilot_gazebo/share:/home/$USERNAME/ros2_ws/install/ardupilot_gz_description/share:\$GZ_SIM_RESOURCE_PATH" \
+    "\nexport SDF_PATH=\$GZ_SIM_RESOURCE_PATH" \
+    "\nexport PATH=\$PATH:/home/$USERNAME/ros2_ws/src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen/scripts:/home/$USERNAME/ros2_ws/src/ardupilot_dev_stack/ardupilot/Tools/autotest" \
     "\nexport PS1='\e[0;31m\u@opsis-docker: \e[0;34m\w\e[m\$ '" \
     "\nexport USER=${USERNAME}" >> /home/$USERNAME/.bashrc
 

@@ -8,8 +8,12 @@ This project...
 
 * **WSL (Windows Subsystem for Linux):** Install any Linux distribution. To enable Linux GUI applications, update WSL from a **Windows terminal** (not inside WSL):
   ```powershell
-  wsl --update && wsl --shutdown
+  wsl --update
+  ```  
+  ```powershell
+  wsl --shutdown
   ```
+
 * **IDE:** Install Visual Studio Code and the **Dev Containers** extension.
 * **GitHub SSH Access:** [Generate an SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [add it to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
@@ -105,8 +109,14 @@ source install/setup.bash
 
 ## ArduPilot Simulation
 
-Run an example drone simulation using ArduPilot and Gazebo inside the container:
+Run our drone (with stereo cameras) in a simulation using ArduPilot and Gazebo:
 
 ```bash
-ros2 launch ardupilot_gz_bringup iris_maze.launch.py
+ros2 launch opsis_gazebo runway.launch.py
+```
+
+To test the view from a camera, start the GUI app, click the refresh icon, and select a camera topic:
+
+```bash
+ros2 run rqt_image_view rqt_image_view
 ```
