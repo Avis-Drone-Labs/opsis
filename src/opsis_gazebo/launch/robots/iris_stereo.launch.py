@@ -159,7 +159,7 @@ def generate_launch_arguments() -> List[DeclareLaunchArgument]:
                 + os.path.join(
                     pkg_opsis_gazebo,
                     "config",
-                    "gazebo-iris-stereo-cams.parm",
+                    "gazebo-iris-stereo-cams.param",
                 )
                 + ","
                 + os.path.join(

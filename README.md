@@ -120,3 +120,11 @@ To test the view from a camera, start the GUI app, click the refresh icon, and s
 ```bash
 ros2 run rqt_image_view rqt_image_view
 ```
+
+To accept commands published to `/ap/v1/cmd_vel`, Ardupilot needs to be in guided mode and the drone armed. To do that:
+
+```bash
+ros2 service call /ap/v1/mode_switch ardupilot_msgs/srv/ModeSwitch "{mode: 4}"
+ros2 service call /ap/v1/arm_motors ardupilot_msgs/srv/ArmMotors "{arm: true}"
+ros2 service call /ap/v1/experimental/takeoff ardupilot_msgs/srv/Takeoff "{alt: 5.0}"
+```
