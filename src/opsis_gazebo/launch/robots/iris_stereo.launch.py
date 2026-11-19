@@ -61,7 +61,7 @@ def generate_robot_launch_actions(context: LaunchContext, *args, **kwargs):
 
     # Load SDF file.
     sdf_file = os.path.join(
-        pkg_opsis_gazebo, "models", "iris_stereo_cams", "model.sdf"
+        pkg_opsis_gazebo, "models", "iris_opsis", "model.sdf"
     )
     with open(sdf_file, "r") as infp:
         robot_desc = infp.read()

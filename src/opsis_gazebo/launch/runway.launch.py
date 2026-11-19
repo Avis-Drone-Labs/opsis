@@ -90,17 +90,17 @@ def generate_launch_description():
     )
 
     # RViz.
-    # rviz = Node(
-    #     package="rviz2",
-    #     executable="rviz2",
-    #     namespace=LaunchConfiguration("namespace"),
-    #     arguments=["-d", f'{Path(pkg_project_bringup) / "rviz" / "iris.rviz"}'],
-    #     condition=IfCondition(LaunchConfiguration("rviz")),
-    #     remappings=[
-    #         ("/tf", "tf"),
-    #         ("/tf_static", "tf_static"),
-    #     ],
-    # )
+    rviz = Node(
+        package="rviz2",
+        executable="rviz2",
+        namespace=LaunchConfiguration("namespace"),
+        arguments=["-d", f'{Path(pkg_opsis_gazebo) / "rviz" / "iris_stereo_cams.rviz"}'],
+        condition=IfCondition(LaunchConfiguration("rviz")),
+        remappings=[
+            ("/tf", "tf"),
+            ("/tf_static", "tf_static"),
+        ],
+    )
 
     return LaunchDescription(
         [
@@ -130,6 +130,6 @@ def generate_launch_description():
             gz_sim_server,
             gz_sim_gui,
             robot,
-            # rviz,
+            rviz,
         ]
     )

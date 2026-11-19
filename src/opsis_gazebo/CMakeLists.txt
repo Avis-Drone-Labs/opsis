@@ -3,7 +3,8 @@ project(opsis_gazebo)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY config launch models
+# Install files in the given directories
+install(DIRECTORY config launch models rviz
   DESTINATION share/${PROJECT_NAME})
 
 ament_package()
