@@ -22,3 +22,7 @@
 [submodule "src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen"]
 	path = src/ardupilot_dev_stack/Micro-XRCE-DDS-Gen
 	url = https://github.com/ardupilot/Micro-XRCE-DDS-Gen.git
+[submodule "src/open_vins"]
+    path = src/open_vins
+    url = https://github.com/16stelter/open_vins.git
+    branch = ros2-jazzy

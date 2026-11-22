@@ -36,7 +36,9 @@ RUN apt install -y \
     libfastcdr-dev \
     python3-pexpect \
     wget \
-    ros-dev-tools
+    ros-dev-tools \
+    libboost-all-dev \
+    libceres-dev
 
 # install various dependencies
 RUN wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
