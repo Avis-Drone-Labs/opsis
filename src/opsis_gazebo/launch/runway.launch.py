@@ -1,35 +1,5 @@
-# Copyright 2023 ArduPilot.org.
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#
-# You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
-
-# Adapted from https://github.com/gazebosim/ros_gz_project_template
-#
-# Copyright 2019 Open Source Robotics Foundation, Inc.
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
 """Launch an iris quadcopter in Gazebo and Rviz."""
+
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
@@ -47,7 +17,6 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     """Generate a launch description for a iris quadcopter."""
-    # pkg_project_bringup = get_package_share_directory("ardupilot_gz_bringup")
     pkg_project_gazebo = get_package_share_directory("ardupilot_gz_gazebo")
     pkg_ros_gz_sim = get_package_share_directory("ros_gz_sim")
     pkg_opsis_gazebo = get_package_share_directory("opsis_gazebo")
@@ -102,6 +71,14 @@ def generate_launch_description():
         ],
     )
 
+    # bridge open_vins' global thing to AP's odom
+    global_to_odom = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        name="global_to_odom_static_tf",
+        arguments=["--frame-id", "global", "--child-frame-id", "odom"],
+    )
+
     return LaunchDescription(
         [
             DeclareLaunchArgument(
@@ -131,5 +108,6 @@ def generate_launch_description():
             gz_sim_gui,
             robot,
             rviz,
+            global_to_odom,
         ]
     )

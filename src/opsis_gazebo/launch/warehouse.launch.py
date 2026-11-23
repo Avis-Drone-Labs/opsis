@@ -17,7 +17,6 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     """Generate a launch description for a iris quadcopter."""
-    # pkg_project_bringup = get_package_share_directory("ardupilot_gz_bringup")
     pkg_project_gazebo = get_package_share_directory("ardupilot_gz_gazebo")
     pkg_ros_gz_sim = get_package_share_directory("ros_gz_sim")
     pkg_opsis_gazebo = get_package_share_directory("opsis_gazebo")
@@ -79,6 +78,14 @@ def generate_launch_description():
         ],
     )
 
+    # bridge open_vins' global thing to AP's odom
+    global_to_odom = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        name="global_to_odom_static_tf",
+        arguments=["--frame-id", "global", "--child-frame-id", "odom"],
+    )
+
     return LaunchDescription(
         [
             DeclareLaunchArgument(
@@ -118,5 +125,6 @@ def generate_launch_description():
             gz_sim_gui,
             robot,
             rviz,
+            global_to_odom,
         ]
     )

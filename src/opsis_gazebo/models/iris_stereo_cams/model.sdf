@@ -275,8 +275,8 @@
           <horizontal_fov>1.7218</horizontal_fov>
           <image>
             <width>1280</width>
-            <height>720</height><
-            format>L8</format>
+            <height>720</height>
+            <format>L8</format>
            </image>
           <clip><near>0.1</near><far>100</far></clip>
           <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>

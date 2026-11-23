@@ -128,3 +128,9 @@ ros2 service call /ap/v1/mode_switch ardupilot_msgs/srv/ModeSwitch "{mode: 4}"
 ros2 service call /ap/v1/arm_motors ardupilot_msgs/srv/ArmMotors "{arm: true}"
 ros2 service call /ap/v1/experimental/takeoff ardupilot_msgs/srv/Takeoff "{alt: 5.0}"
 ```
+
+To "start" open_vins, start Gazebo/Ardupilot (as above), and then in a new terminal run:
+
+```bash
+ros2 launch ov_msckf subscribe.launch.py config_path:=/home/ros2user/ros2_ws/src/openvins_config/simulation/estimator_config.yaml
+```
