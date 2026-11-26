@@ -20,6 +20,8 @@ def generate_launch_description():
     pkg_project_gazebo = get_package_share_directory("ardupilot_gz_gazebo")
     pkg_ros_gz_sim = get_package_share_directory("ros_gz_sim")
     pkg_opsis_gazebo = get_package_share_directory("opsis_gazebo")
+    pkg_open_vins = get_package_share_directory("ov_msckf")
+    pkg_open_vins_config = get_package_share_directory("open_vins_config")
 
     # Iris.
     robot = IncludeLaunchDescription(
@@ -86,6 +88,15 @@ def generate_launch_description():
         arguments=["--frame-id", "global", "--child-frame-id", "odom"],
     )
 
+    # open_vins
+    open_vins = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(f'{Path(pkg_open_vins) / "launch" / "subscribe.launch.py"}'),
+        launch_arguments={
+            "config_path": f'{Path(pkg_open_vins_config) / "simulation" / "estimator_config.yaml"}',
+            "namespace": "ov_msckf"
+        }.items()
+    )
+
     return LaunchDescription(
         [
             DeclareLaunchArgument(
@@ -126,5 +137,6 @@ def generate_launch_description():
             robot,
             rviz,
             global_to_odom,
+            open_vins,
         ]
     )
