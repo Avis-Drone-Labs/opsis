@@ -268,7 +268,7 @@
       <sensor name="camera_left" type="camera">
         <pose>0.10 0.06 -0.02 0 0.785 0</pose>
         <always_on>1</always_on>
-        <update_rate>120</update_rate>
+        <update_rate>20</update_rate> <!-- Reduce from 120PFS -->
         <topic>camera/left/image_raw</topic>
         <gz_frame_id>camera_left_camera</gz_frame_id>
         <camera>
@@ -286,7 +286,7 @@
       <sensor name="camera_right" type="camera">
         <pose>0.10 -0.06 -0.02 0 0.785 0</pose>
         <always_on>1</always_on>
-        <update_rate>120</update_rate>
+        <update_rate>20</update_rate> <!-- Reduce from 120PFS -->
         <topic>camera/right/image_raw</topic>
         <gz_frame_id>camera_right_camera</gz_frame_id>
         <camera>
