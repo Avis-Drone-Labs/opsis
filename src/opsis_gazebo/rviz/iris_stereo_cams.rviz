@@ -112,7 +112,7 @@ Visualization Manager:
           Value: true
           Visual Enabled: true
         - Class: rviz_default_plugins/TF
-          Enabled: true
+          Enabled: false
           Frame Timeout: 15
           Frames:
             All Enabled: true
@@ -168,7 +168,7 @@ Visualization Manager:
               Scale: 1
               Value: true
             Value: true
-          Enabled: true
+          Enabled: false
           Keep: 500
           Name: Odometry
           Position Tolerance: 0.10000000149011612
