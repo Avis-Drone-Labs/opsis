@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>opsis_feature_tracking</name>
+  <version>0.1.0</version>
+  <description>Real-time feature tracking on Opsis camera feeds using the OpenVINS ov_core frontend (MP-01)</description>
+  <maintainer email="dev@opsis.local">opsis</maintainer>
+  <license>GPL-3.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>message_filters</depend>
+  <depend>ov_core</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

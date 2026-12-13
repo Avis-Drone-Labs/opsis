@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.8)
+project(opsis_feature_tracking)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(message_filters REQUIRED)
+find_package(ov_core REQUIRED)
+find_package(OpenCV REQUIRED)
+find_package(Eigen3 REQUIRED)
+
+add_executable(ov_tracker_node src/ov_tracker_node.cpp)
+target_include_directories(ov_tracker_node PRIVATE ${EIGEN3_INCLUDE_DIR} ${OpenCV_INCLUDE_DIRS})
+ament_target_dependencies(ov_tracker_node rclcpp sensor_msgs cv_bridge message_filters ov_core)
+target_link_libraries(ov_tracker_node ${OpenCV_LIBRARIES})
+
+install(TARGETS ov_tracker_node DESTINATION lib/${PROJECT_NAME})
+ament_package()
